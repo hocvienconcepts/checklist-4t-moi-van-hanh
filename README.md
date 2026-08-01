@@ -4,7 +4,7 @@ Công cụ tự soi nền móng (Tệp – Tâm – Tầm – Tiền) trước k
 
 ## Nội dung
 
-- `index.html` — ứng dụng web độc lập (single-file HTML/CSS/JS, không cần build), đổi tên từ `15_Checklist_4T_nguoi_moi_van_hanh_VCS.html` để Cloudflare Pages nhận làm trang gốc.
+- `index.html` — ứng dụng web độc lập (single-file HTML/CSS/JS, không cần build), đổi tên từ `15_Checklist_4T_nguoi_moi_van_hanh_VCS_LOCKED.html` để Cloudflare Pages nhận làm trang gốc.
 
 ## Deploy lên Cloudflare Pages (qua GitHub)
 

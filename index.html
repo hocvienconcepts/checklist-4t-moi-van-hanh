@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checklist 4T cho người mới vận hành | Học viện Concepts</title>
+
+<script>
+(function(){
+  var host = String(window.location.hostname || '').toLowerCase();
+  var allowedHost = host === 'online-vcs.edu.vn' || host.endsWith('.online-vcs.edu.vn');
+  var allowedProtocol = window.location.protocol === 'https:';
+  window.__VCS_DOMAIN_ALLOWED__ = allowedHost && allowedProtocol;
+  if (!window.__VCS_DOMAIN_ALLOWED__) {
+    document.documentElement.classList.add('vcs-domain-locked');
+  }
+})();
+</script>
+
 <style>
 :root{--purple:#2b0956;--purple-2:#4c1d80;--yellow:#ffc700;--orange:#f34900;--ink:#241238;--muted:#6e6478;--bg:#f7f4fb;--card:#fff;--line:#e7def0;--green:#15803d;}
 *{box-sizing:border-box}
@@ -25,15 +38,15 @@ h1{margin:14px 0 8px;font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:9
 .total{font-weight:900;color:var(--purple);font-size:26px;white-space:nowrap}
 main{padding:28px 20px 70px}
 .intro-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:26px}
-.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(43,9,86,.06)}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 32px rgba(43,9,86,.08)}
 .panel h2{margin:0 0 10px;font-size:20px}
 .panel p{margin:0;color:var(--muted);line-height:1.6}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.legend div{padding:12px;border-radius:14px;background:#faf8fc;border:1px solid var(--line)}
+.legend div{padding:12px;border-radius:14px;background:#faf7fd;border:1px solid var(--line)}
 .legend strong{display:block;color:var(--purple);font-size:19px}
 .legend span{font-size:12px;color:var(--muted)}
 .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.metric{border-radius:16px;padding:15px;background:#faf8fc;border:1px solid var(--line)}
+.metric{border-radius:16px;padding:15px;background:#faf7fd;border:1px solid var(--line)}
 .metric small{display:block;color:var(--muted);font-weight:700}
 .metric b{font-size:24px;color:var(--purple)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
@@ -44,14 +57,14 @@ main{padding:28px 20px 70px}
 .section-head p{margin:5px 0 0;color:var(--muted);max-width:720px}
 .group-score{font-weight:900;color:var(--purple);font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.question-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(43,9,86,.045);transition:.2s}
+.question-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 22px rgba(43,9,86,.06);transition:.2s}
 .question-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(43,9,86,.08)}
 .q-top{display:flex;justify-content:space-between;align-items:center}
 .index{font-size:12px;font-weight:900;color:#998aa8}
 .level{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--purple);background:#f1e9f8;padding:5px 8px;border-radius:999px}
 .question-card h3{font-size:19px;line-height:1.35;margin:13px 0 7px}
 .hint{color:var(--muted);font-size:13px;line-height:1.45;min-height:38px}
-textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical;outline:none;background:#fcfbfd}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical;outline:none;background:#ffffff}
 textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(43,9,86,.08)}
 .score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .score-row button{border:1px solid var(--line);border-radius:12px;background:white;padding:9px 5px;cursor:pointer;color:var(--ink)}
@@ -74,9 +87,44 @@ footer{padding:25px 20px;background:#1f073f;color:#d9ccea;text-align:center;font
 .hidden{display:none!important}
 @media(max-width:820px){.intro-grid,.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.resource-grid{grid-template-columns:1fr}.sticky .wrap{grid-template-columns:1fr auto}}
 @media print{.sticky,.tabs,.actions,.resources,.topbar{display:none!important}body{background:white}header{background:white;color:var(--purple);padding:10px 0}.brand,.lead{color:var(--ink)}main{padding:10px 0}.question-card{break-inside:avoid;box-shadow:none}textarea{min-height:60px}}
+
+.domain-lock{display:none;min-height:100vh;padding:28px;align-items:center;justify-content:center;background:
+radial-gradient(circle at top left,#fff9d8 0,#f7f3fb 38%,#e9def3 100%);
+font-family:Inter,Segoe UI,Arial,sans-serif;color:#241238}
+.vcs-domain-locked body{margin:0;padding:0}
+.vcs-domain-locked .topbar,.vcs-domain-locked header,.vcs-domain-locked .sticky,
+.vcs-domain-locked main,.vcs-domain-locked footer{display:none!important}
+.vcs-domain-locked .domain-lock{display:flex}
+.lock-card{width:min(720px,100%);background:#fff;border:1px solid #e7def0;border-radius:28px;box-shadow:0 26px 70px rgba(43,9,86,.18);overflow:hidden}
+.lock-band{height:10px;background:linear-gradient(90deg,#2b0956 0 72%,#ffc700 72% 90%,#f34900 90%)}
+.lock-content{padding:36px;text-align:center}
+.lock-mark{width:66px;height:66px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,#2b0956,#4c1d80);color:#ffc700;display:grid;place-items:center;font-size:21px;font-weight:950;letter-spacing:.04em;box-shadow:0 12px 30px rgba(43,9,86,.25)}
+.lock-content h1{margin:0 0 12px;font-size:30px;line-height:1.15;color:#2b0956}
+.lock-content p{margin:0 auto;color:#6e6478;max-width:560px;font-size:15px;line-height:1.7}
+.lock-action{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;padding:14px 20px;border-radius:999px;background:#2b0956;color:#fff;text-decoration:none;font-weight:900;box-shadow:0 10px 24px rgba(43,9,86,.22);transition:.18s ease}
+.lock-action:hover{transform:translateY(-1px);background:#3c0b73}
+.lock-action:focus{outline:3px solid rgba(255,199,0,.5);outline-offset:3px}
+.lock-note{margin-top:14px!important;font-size:12px!important;color:#807487!important}
+
 </style>
 </head>
 <body>
+
+<section class="domain-lock" role="alert" aria-live="assertive">
+  <div class="lock-card">
+    <div class="lock-band"></div>
+    <div class="lock-content">
+      <div class="lock-mark">VCS</div>
+      <h1>Biểu mẫu chỉ hoạt động trên Cổng học tập</h1>
+      <p>Phiên bản này được cấp cho học viên Học viện Concepts và chỉ được phép sử dụng trên hệ thống online-vcs.edu.vn.</p>
+      <a class="lock-action" href="https://online-vcs.edu.vn/khoa-hoc/tai-lieu-cho-nguoi-moi-van-hanh">
+        MỞ BIỂU MẪU TRÊN CỔNG HỌC TẬP
+      </a>
+      <p class="lock-note">Dữ liệu đã nhập trong trình duyệt hiện tại không được chuyển tự động sang website khác.</p>
+    </div>
+  </div>
+</section>
+
 <div class="topbar"></div>
 <header>
   <div class="wrap">
